@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🔥 မြန်မာ Street Food</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#1C1C1C;
+  --black2:#242424;
+  --black3:#2e2e2e;
+  --red:#D62828;
+  --red2:#a31e1e;
+  --amber:#F77F00;
+  --cream:#FCBF49;
+  --offwhite:#EAE2B7;
+  --white:#FAFAF8;
+  --muted:#888;
+  --border:#333;
+  --green:#4ade80;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px;}
+
+/* ─── NOISE TEXTURE overlay ─── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5;
+}
+
+/* ─── HEADER ─── */
+.app-bar{
+  position:sticky;top:0;z-index:900;
+  background:var(--black);
+  border-bottom:2px solid var(--red);
+  padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:'Bebas Neue',cursive;
+  font-size:28px;letter-spacing:2px;color:var(--white);
+  display:flex;align-items:center;gap:8px;line-height:1;
+}
+.logo .fire{
+  font-size:22px;
+  animation:fireFlicker 1.5s ease-in-out infinite alternate;
+}
+@keyframes fireFlicker{
+  0%{transform:scale(1) rotate(-3deg);}
+  100%{transform:scale(1.15) rotate(3deg);}
+}
+.logo .red{color:var(--cream);}
+.bar-right{display:flex;align-items:center;gap:10px;}
+.bar-icon-btn{
+  background:var(--black3);border:1px solid var(--border);
+  color:var(--white);width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;cursor:pointer;transition:.2s;position:relative;
+}
+.bar-icon-btn:active{transform:scale(.9);}
+.cart-badge{
+  position:absolute;top:-4px;right:-4px;
+  background:var(--red);color:#fff;
+  font-size:9px;font-weight:900;
+  width:17px;height:17px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+  border:2px solid var(--black);
+}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--black2);
+  padding:0 18px;
+  margin-bottom:0;
+}
+.hero-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 0 20px;gap:16px;
+}
+.hero-text{}
+.hero-eyebrow{
+  font-size:10px;font-weight:800;letter-spacing:2px;
+  color:var(--amber);text-transform:uppercase;margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;
+}
+.hero-eyebrow::before{content:'';width:20px;height:2px;background:var(--amber);}
+.hero h1{
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(36px,8vw,52px);
+  line-height:1;color:var(--white);
+  letter-spacing:1px;margin-bottom:8px;
+}
+.hero h1 .hl{
+  color:var(--cream);
+  -webkit-text-stroke:1px var(--amber);
+}
+.hero-sub{
+  font-size:12px;color:var(--muted);line-height:1.6;
+  max-width:200px;margin-bottom:14px;
+}
+.hero-stats{display:flex;gap:14px;}
+.hstat{display:flex;flex-direction:column;align-items:flex-start;}
+.hstat .n{
+  font-family:'Bebas Neue',cursive;font-size:22px;
+  color:var(--white);line-height:1;
+}
+.hstat .l{font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.5px;}
+.hero-emoji-stack{
+  font-size:64px;
+  animation:heroFloat 3s ease-in-out infinite;
+  filter:drop-shadow(0 8px 24px rgba(214,40,40,.4));
+  flex-shrink:0;
+}
+@keyframes heroFloat{
+  0%,100%{transform:translateY(0) rotate(-4deg);}
+  50%{transform:translateY(-10px) rotate(4deg);}
+}
+
+/* ─── SEARCH ─── */
+.search-section{
+  padding:14px 18px;
+  background:var(--black);
+  position:sticky;top:66px;z-index:800;
+  border-bottom:1px solid var(--border);
+}
+.search-bar{
+  display:flex;align-items:center;gap:10px;
+  background:var(--black3);border:1.5px solid var(--border);
+  border-radius:12px;padding:11px 16px;
+  transition:.2s;
+}
+.search-bar:focus-within{border-color:var(--amber);}
+.search-bar i{color:var(--muted);font-size:14px;}
+.search-bar input{
+  background:transparent;border:none;outline:none;
+  color:var(--white);font-size:13px;font-family:'Nunito',sans-serif;flex:1;
+}
+.search-bar input::placeholder{color:#555;}
+
+/* ─── CATEGORY PILLS ─── */
+.cat-row{
+  display:flex;gap:8px;overflow-x:auto;
+  padding:12px 18px;scrollbar-width:none;
+  border-bottom:1px solid var(--border);
+}
+.cat-pill{
+  display:flex;align-items:center;gap:6px;
+  background:var(--black3);border:1.5px solid var(--border);
+  color:var(--muted);font-size:12px;font-weight:700;
+  padding:7px 14px;border-radius:8px;cursor:pointer;
+  white-space:nowrap;flex-shrink:0;transition:.2s;
+  font-family:'Nunito',sans-serif;
+}
+.cat-pill.active,.cat-pill:hover{
+  background:var(--red);border-color:var(--red);color:#fff;
+}
+.cat-pill:active{transform:scale(.94);}
+.cat-pill .ce{font-size:14px;}
+
+/* ─── PROMO BANNER ─── */
+.promo-strip{
+  margin:14px 18px;
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  border-radius:14px;padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.promo-strip::before{
+  content:'🔥';font-size:60px;
+  position:absolute;right:-8px;top:-8px;opacity:.2;
+}
+.promo-strip .pt{font-size:11px;font-weight:800;color:rgba(255,255,255,.7);letter-spacing:1px;margin-bottom:3px;}
+.promo-strip .pv{font-family:'Bebas Neue',cursive;font-size:26px;color:#fff;letter-spacing:1px;line-height:1;}
+.promo-strip .pb{
+  background:var(--cream);color:var(--black);
+  font-size:11px;font-weight:900;padding:7px 16px;
+  border-radius:8px;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.promo-strip .pb:active{transform:scale(.93);}
+
+/* ─── SECTION HEADER ─── */
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 18px 12px;
+}
+.sec-head h2{
+  font-family:'Bebas Neue',cursive;
+  font-size:22px;letter-spacing:1.5px;color:var(--white);
+  display:flex;align-items:center;gap:8px;
+}
+.sec-head h2 .line{width:18px;height:3px;background:var(--red);border-radius:2px;}
+.sec-head .count{font-size:11px;color:var(--muted);font-weight:700;}
+
+/* ─── RESTAURANT LIST (Zomato full-width) ─── */
+.rest-list{
+  display:flex;flex-direction:column;
+  padding:0 18px;gap:0;
+}
+.rest-row{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;transition:.15s;position:relative;
+}
+.rest-row:last-child{border-bottom:none;}
+.rest-row:active{background:rgba(255,255,255,.02);border-radius:12px;padding:16px 10px;}
+
+/* big image on left */
+.rest-thumb{
+  width:90px;height:90px;border-radius:14px;
+  flex-shrink:0;overflow:hidden;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;
+}
+.rest-thumb-bg{position:absolute;inset:0;}
+.rest-thumb-emoji{position:relative;z-index:2;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5));}
+
+/* info */
+.rest-info{flex:1;min-width:0;}
+.rest-name{
+  font-size:15px;font-weight:800;color:var(--white);
+  margin-bottom:4px;line-height:1.3;
+}
+.rest-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;}
+.rest-tag{
+  font-size:9px;font-weight:700;color:var(--muted);
+  background:var(--black3);padding:2px 7px;border-radius:5px;
+}
+.rest-meta-row{
+  display:flex;align-items:center;gap:10px;
+  font-size:10px;font-weight:700;color:var(--muted);
+}
+.rest-meta-row .dot{width:3px;height:3px;background:var(--border);border-radius:50%;}
+.rest-rating{color:var(--cream);display:flex;align-items:center;gap:3px;}
+.rest-time-val{color:var(--amber);}
+.rest-delivery{color:var(--green);}
+
+/* badges */
+.rest-badge-row{margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;}
+.rest-badge{
+  font-size:9px;font-weight:800;padding:3px 8px;border-radius:5px;
+  letter-spacing:.4px;
+}
+.rb-hot{background:rgba(214,40,40,.2);color:var(--red);border:1px solid rgba(214,40,40,.3);}
+.rb-promo{background:rgba(247,127,0,.15);color:var(--amber);border:1px solid rgba(247,127,0,.3);}
+.rb-new{background:rgba(74,222,128,.12);color:var(--green);border:1px solid rgba(74,222,128,.25);}
+
+/* chevron */
+.rest-arrow{
+  color:var(--border);font-size:12px;align-self:center;flex-shrink:0;
+}
+
+/* ─── MENU MODAL ─── */
+.menu-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);
+  backdrop-filter:blur(5px);z-index:1000;
+  display:none;align-items:flex-end;justify-content:center;
+}
+.menu-backdrop.open{display:flex;animation:fadeIn .2s ease;}
+
+.menu-sheet{
+  background:var(--black2);width:100%;max-width:580px;
+  max-height:90vh;border-radius:20px 20px 0 0;
+  overflow-y:auto;animation:slideUp .35s cubic-bezier(.22,1,.36,1);
+  border-top:3px solid var(--red);
+}
+.sheet-handle{width:36px;height:4px;background:var(--border);border-radius:4px;margin:12px auto 0;}
+
+/* restaurant header in modal */
+.menu-rest-bar{
+  display:flex;gap:14px;align-items:center;
+  padding:16px 18px;
+  border-bottom:1px solid var(--border);
+}
+.menu-rest-icon{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;
+}
+.menu-rest-name{font-family:'Bebas Neue',cursive;font-size:20px;color:var(--white);letter-spacing:1px;}
+.menu-rest-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.menu-rest-badges{display:flex;gap:6px;margin-top:5px;}
+.mbs{font-size:9px;font-weight:800;padding:3px 9px;border-radius:20px;}
+.mbs-r{background:rgba(214,40,40,.2);color:var(--red);}
+.mbs-a{background:rgba(247,127,0,.2);color:var(--amber);}
+.mbs-g{background:rgba(74,222,128,.15);color:var(--green);}
+
+.menu-close{
+  margin-left:auto;background:var(--black3);border:1px solid var(--border);
+  color:var(--muted);width:36px;height:36px;border-radius:10px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:.2s;flex-shrink:0;
+}
+.menu-close:hover{border-color:var(--red);color:var(--red);}
+
+/* menu items */
+.menu-body{padding:14px 18px 24px;}
+.menu-cat-label{
+  font-family:'Bebas Neue',cursive;
+  font-size:16px;letter-spacing:1.5px;color:var(--amber);
+  margin:12px 0 10px;
+  display:flex;align-items:center;gap:8px;
+}
+.menu-cat-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.menu-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px;background:var(--black3);
+  border-radius:12px;margin-bottom:8px;
+  border:1px solid var(--border);transition:.15s;
+}
+.menu-item:active{border-color:var(--red);}
+.mi-emoji{
+  width:54px;height:54px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;flex-shrink:0;
+}
+.mi-info{flex:1;}
+.mi-name{font-size:13px;font-weight:800;color:var(--white);margin-bottom:2px;}
+.mi-desc{font-size:10px;color:var(--muted);line-height:1.4;margin-bottom:5px;}
+.mi-price{
+  font-family:'Bebas Neue',cursive;font-size:17px;color:var(--cream);letter-spacing:.5px;
+}
+.mi-price small{font-size:10px;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:500;}
+.mi-add{
+  background:var(--red);color:#fff;border:none;
+  width:36px;height:36px;border-radius:10px;
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:.2s;
+  box-shadow:0 3px 12px rgba(214,40,40,.4);
+}
+.mi-add:hover{background:var(--red2);transform:scale(1.1);}
+.mi-add:active{transform:scale(.9);}
+
+/* ─── CART DRAWER ─── */
+.cart-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);
+  backdrop-filter:blur(5px);z-index:1200;
+  display:none;align-items:flex-end;justify-content:center;
+}
+.cart-backdrop.open{display:flex;animation:fadeIn .2s ease;}
+
+.cart-sheet{
+  background:var(--black2);width:100%;max-width:580px;
+  max-height:88vh;border-radius:20px 20px 0 0;
+  overflow-y:auto;animation:slideUp .35s cubic-bezier(.22,1,.36,1);
+  border-top:3px solid var(--red);
+}
+.cart-handle{width:36px;height:4px;background:var(--border);border-radius:4px;margin:12px auto 4px;}
+.cart-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px 14px;border-bottom:1px solid var(--border);
+}
+.cart-head h2{
+  font-family:'Bebas Neue',cursive;font-size:22px;
+  letter-spacing:1.5px;color:var(--white);
+  display:flex;align-items:center;gap:8px;
+}
+.cart-head h2 i{color:var(--amber);font-size:18px;}
+.cart-close{
+  background:var(--black3);border:1px solid var(--border);
+  color:var(--muted);width:36px;height:36px;border-radius:10px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:.2s;
+}
+.cart-close:hover{border-color:var(--red);color:var(--red);}
+
+/* order form */
+.o-form{margin:14px 18px;display:flex;flex-direction:column;gap:10px;}
+.o-inp-wrap{display:flex;flex-direction:column;gap:4px;}
+.o-label{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.o-inp{
+  background:var(--black3);border:1.5px solid var(--border);
+  color:var(--white);border-radius:10px;padding:11px 14px;
+  font-size:13px;font-family:'Nunito',sans-serif;outline:none;transition:.2s;
+}
+.o-inp:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(247,127,0,.1);}
+.o-inp::placeholder{color:#444;}
+
+/* cart items */
+.cart-items{padding:0 18px;}
+.c-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.c-item:last-child{border-bottom:none;}
+.ci-em{
+  width:42px;height:42px;border-radius:10px;
+  background:var(--black3);display:flex;align-items:center;
+  justify-content:center;font-size:20px;flex-shrink:0;
+}
+.ci-txt{flex:1;}
+.ci-n{font-size:13px;font-weight:700;color:var(--white);margin-bottom:1px;}
+.ci-r{font-size:10px;color:var(--muted);}
+.ci-right{display:flex;align-items:center;gap:8px;}
+.ci-pr{
+  font-family:'Bebas Neue',cursive;font-size:16px;
+  color:var(--cream);white-space:nowrap;
+}
+.qty-ctrl{display:flex;align-items:center;gap:6px;}
+.qty-btn{
+  background:var(--black3);border:1px solid var(--border);
+  color:var(--amber);width:28px;height:28px;border-radius:7px;
+  font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+.qty-btn:active{transform:scale(.88);}
+.qty-n{font-size:14px;font-weight:800;min-width:18px;text-align:center;color:var(--white);}
+.c-del{background:none;border:none;color:#444;font-size:13px;cursor:pointer;padding:2px;transition:.2s;}
+.c-del:hover{color:var(--red);}
+
+/* summary */
+.cart-sum{
+  margin:14px 18px 0;
+  background:var(--black3);border:1px solid var(--border);
+  border-radius:12px;padding:14px;
+}
+.sum-r{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px;}
+.sum-divider{height:1px;background:var(--border);margin:10px 0;}
+.sum-total{
+  display:flex;justify-content:space-between;align-items:center;
+}
+.sum-total .sl{font-family:'Bebas Neue',cursive;font-size:18px;letter-spacing:1px;color:var(--white);}
+.sum-total .sa{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:1px;color:var(--cream);}
+
+.order-btn{
+  margin:14px 18px 28px;width:calc(100% - 36px);
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  color:#fff;border:none;padding:16px;border-radius:12px;
+  font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:2px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 6px 24px rgba(214,40,40,.4);transition:.2s;
+}
+.order-btn:hover{transform:translateY(-1px);box-shadow:0 10px 32px rgba(214,40,40,.5);}
+.order-btn:active{transform:scale(.97);}
+.order-btn:disabled{opacity:.35;pointer-events:none;}
+
+.empty-cart{
+  text-align:center;padding:40px 20px;
+  font-size:13px;color:var(--muted);font-weight:700;
+}
+.empty-cart .ei{font-size:48px;margin-bottom:10px;}
+
+/* ─── ALERT ─── */
+.alert-back{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);
+  backdrop-filter:blur(6px);z-index:2000;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.alert-back.show{display:flex;animation:fadeIn .2s ease;}
+.alert-box{
+  background:var(--black2);border:1px solid var(--border);
+  border-radius:20px;padding:32px 24px 24px;
+  text-align:center;max-width:300px;width:100%;
+  animation:popIn .35s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 24px 64px rgba(0,0,0,.5);
+}
+.al-icon{font-size:40px;margin-bottom:12px;}
+.alert-box h3{
+  font-family:'Bebas Neue',cursive;font-size:24px;
+  letter-spacing:1px;color:var(--white);margin-bottom:6px;
+}
+.alert-box p{font-size:12px;color:var(--muted);line-height:1.7;white-space:pre-line;}
+.al-ok{
+  background:var(--red);color:#fff;border:none;
+  padding:12px 32px;border-radius:8px;
+  font-family:'Bebas Neue',cursive;font-size:18px;letter-spacing:2px;
+  cursor:pointer;margin-top:16px;width:100%;transition:.2s;
+}
+.al-ok:hover{background:var(--red2);}
+
+/* ─── BOTTOM NAV ─── */
+.bot-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  padding:8px 16px 16px;display:flex;justify-content:center;
+  z-index:700;pointer-events:none;
+}
+.nav-inner{
+  background:rgba(28,28,28,.97);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:50px;
+  display:flex;gap:2px;padding:5px 8px;
+  max-width:420px;width:100%;justify-content:space-around;
+  pointer-events:all;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+}
+.nav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:transparent;border:none;
+  padding:7px 14px;border-radius:40px;cursor:pointer;
+  color:var(--muted);font-size:10px;font-weight:700;
+  font-family:'Nunito',sans-serif;transition:.2s;min-width:52px;
+}
+.nav-btn .ni{font-size:18px;line-height:1;}
+.nav-btn.active{background:rgba(214,40,40,.15);color:var(--red);}
+.nav-btn:active{transform:scale(.9);}
+
+/* ─── PAGES ─── */
+.page{display:none;}
+.page.active{display:block;animation:fadeIn .25s ease;}
+
+/* ─── ABOUT ─── */
+.about-hero{
+  background:linear-gradient(160deg,var(--black2),var(--black3));
+  border-bottom:3px solid var(--red);
+  padding:28px 18px;margin-bottom:0;
+}
+.about-tag{
+  font-size:9px;font-weight:800;letter-spacing:2px;color:var(--amber);
+  text-transform:uppercase;margin-bottom:8px;
+}
+.about-hero h2{
+  font-family:'Bebas Neue',cursive;font-size:32px;
+  letter-spacing:2px;color:var(--white);margin-bottom:6px;
+}
+.about-hero p{font-size:12px;color:var(--muted);line-height:1.7;}
+.ab-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:16px 18px;
+}
+.ab-card{
+  background:var(--black3);border:1px solid var(--border);
+  border-radius:12px;padding:16px 14px;
+}
+.ab-icon{font-size:22px;margin-bottom:6px;}
+.ab-card h4{font-size:13px;font-weight:800;color:var(--white);margin-bottom:3px;}
+.ab-card p{font-size:11px;color:var(--muted);line-height:1.4;}
+.ab-info{margin:0 18px 20px;background:var(--black3);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.ab-row{
+  display:flex;align-items:center;gap:12px;padding:13px 16px;
+  border-bottom:1px solid var(--border);
+}
+.ab-row:last-child{border-bottom:none;}
+.ab-ic{
+  width:32px;height:32px;background:rgba(214,40,40,.15);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.ab-lbl{font-size:12px;font-weight:800;color:var(--white);min-width:80px;}
+.ab-val{font-size:11px;color:var(--muted);}
+
+/* ─── ORDERS PAGE ─── */
+.ord-empty{text-align:center;padding:60px 20px;}
+.ord-empty .oe{font-size:52px;margin-bottom:12px;}
+.ord-empty h3{font-family:'Bebas Neue',cursive;font-size:24px;letter-spacing:1px;color:var(--white);margin-bottom:6px;}
+.ord-empty p{font-size:12px;color:var(--muted);}
+.ord-card{
+  margin:0 18px 12px;
+  background:var(--black3);border:1px solid var(--border);
+  border-radius:14px;padding:16px;
+}
+.oc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.oc-id{font-family:'Bebas Neue',cursive;font-size:14px;letter-spacing:1px;color:var(--amber);}
+.oc-badge{
+  font-size:9px;font-weight:800;padding:3px 10px;
+  border-radius:20px;background:rgba(74,222,128,.15);color:var(--green);
+}
+.oc-name{font-size:14px;font-weight:800;color:var(--white);margin-bottom:3px;}
+.oc-items{font-size:11px;color:var(--muted);margin-bottom:6px;}
+.oc-price{font-family:'Bebas Neue',cursive;font-size:20px;color:var(--cream);letter-spacing:.5px;}
+
+/* ─── ANIM ─── */
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+@keyframes popIn{from{transform:scale(.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+/* ─── RESPONSIVE ─── */
+@media(min-width:640px){
+  .hero h1{font-size:56px;}
+  .rest-thumb{width:110px;height:110px;}
+  .ab-grid{grid-template-columns:repeat(4,1fr);}
+}
+@media(min-width:1024px){
+  .nav-btn{flex-direction:row;gap:6px;font-size:12px;padding:8px 18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- APP BAR -->
+<header class="app-bar">
+  <div class="logo">
+    <span class="fire">🔥</span>
+    MYANMAR <span class="red">EATS</span>
+  </div>
+  <div class="bar-right">
+    <button class="bar-icon-btn" id="cartOpenBtn">
+      <i class="fas fa-bag-shopping"></i>
+      <span class="cart-badge" id="cartDot">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── HOME PAGE ── -->
+  <div class="page active" id="pageHome">
+
+    <!-- hero -->
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-eyebrow">Myanmar Street Food</div>
+          <h1>ဆာလာရင်<br><span class="hl">ORDER</span><br>တင်ပါ</h1>
+          <p class="hero-sub">အကောင်းဆုံး မြန်မာ့ အစားအစာများ အမြန်ဆုံး ပို့ဆောင်ပေးမည်</p>
+          <div class="hero-stats">
+            <div class="hstat"><span class="n">50+</span><span class="l">ဆိုင်</span></div>
+            <div style="width:1px;height:30px;background:var(--border);align-self:center;"></div>
+            <div class="hstat"><span class="n">30m</span><span class="l">ပို့ဆောင်</span></div>
+            <div style="width:1px;height:30px;background:var(--border);align-self:center;"></div>
+            <div class="hstat"><span class="n">4.8★</span><span class="l">Rating</span></div>
+          </div>
+        </div>
+        <div class="hero-emoji-stack">🍜</div>
+      </div>
+    </div>
+
+    <!-- search -->
+    <div class="search-section">
+      <div class="search-bar">
+        <i class="fas fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="ဆိုင် သို့မဟုတ် အစားအစာ ရှာပါ...">
+      </div>
+    </div>
+
+    <!-- categories -->
+    <div class="cat-row" id="catRow">
+      <div class="cat-pill active" data-cat="all"><span class="ce">🍽️</span> အားလုံး</div>
+      <div class="cat-pill" data-cat="mohinga"><span class="ce">🍜</span> မုန့်ဟင်းခါး</div>
+      <div class="cat-pill" data-cat="rice"><span class="ce">🍚</span> ထမင်း</div>
+      <div class="cat-pill" data-cat="noodle"><span class="ce">🍝</span> ခေါက်ဆွဲ</div>
+      <div class="cat-pill" data-cat="bbq"><span class="ce">🍢</span> BBQ</div>
+      <div class="cat-pill" data-cat="drink"><span class="ce">🧋</span> သောက်ရည်</div>
+      <div class="cat-pill" data-cat="sweet"><span class="ce">🍡</span> မုန့်</div>
+    </div>
+
+    <!-- promo -->
+    <div class="promo-strip">
+      <div>
+        <div class="pt">🔥 TODAY ONLY</div>
+        <div class="pv">FREE DELIVERY<br>ပထမဆုံး Order</div>
+      </div>
+      <div class="pb">Order Now</div>
+    </div>
+
+    <!-- list -->
+    <div class="sec-head">
+      <h2><span class="line"></span> ဆိုင်များ</h2>
+      <span class="count" id="restCount"></span>
+    </div>
+    <div class="rest-list" id="restList"></div>
+
+  </div>
+
+  <!-- ── ORDERS PAGE ── -->
+  <div class="page" id="pageOrders">
+    <div class="sec-head" style="padding-top:20px;">
+      <h2><span class="line"></span> Order မှတ်တမ်း</h2>
+    </div>
+    <div id="ordersContainer">
+      <div class="ord-empty">
+        <div class="oe">📋</div>
+        <h3>ORDER မရှိသေးပါ</h3>
+        <p>Order တင်ပြီးရင် ဒီမှာ မြင်ရမည်</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ABOUT PAGE ── -->
+  <div class="page" id="pageAbout">
+    <div class="about-hero">
+      <div class="about-tag">Myanmar Street Food</div>
+      <h2>🔥 MYANMAR EATS</h2>
+      <p>မြန်မာ့ ရိုးရာ အစားအစာများကို နှလုံးသားနဲ့ ချက်ပြုတ်ပြီး သင့်ထံ မြန်မြန်ဆန်ဆန် ပို့ဆောင်ပေးသောဆိုင်</p>
+    </div>
+    <div class="ab-grid">
+      <div class="ab-card"><div class="ab-icon">⚡</div><h4>မြန်ဆန်</h4><p>မိနစ် ၃၀ အတွင်း</p></div>
+      <div class="ab-card"><div class="ab-icon">🔥</div><h4>လတ်ဆတ်</h4><p>ချက်ချင်းချက်</p></div>
+      <div class="ab-card"><div class="ab-icon">✅</div><h4>Halal</h4><p>Certified</p></div>
+      <div class="ab-card"><div class="ab-icon">💳</div><h4>ငွေပေး</h4><p>KBZ·Wave·Cash</p></div>
+    </div>
+    <div class="ab-info">
+      <div class="ab-row"><div class="ab-ic">⏰</div><span class="ab-lbl">ဖွင့်ချိန်</span><span class="ab-val">နံနက် ၇:၀၀ — ည ၁၀:၀၀</span></div>
+      <div class="ab-row"><div class="ab-ic">📞</div><span class="ab-lbl">ဆက်သွယ်</span><span class="ab-val">09-XXX-XXX-XXX</span></div>
+      <div class="ab-row"><div class="ab-ic">💬</div><span class="ab-lbl">Telegram</span><span class="ab-val">@MyanmarEats</span></div>
+      <div class="ab-row"><div class="ab-ic">📍</div><span class="ab-lbl">ဝန်ဆောင်မှု</span><span class="ab-val">ရန်ကုန်မြို့တွင်းအားလုံး</span></div>
+      <div class="ab-row"><div class="ab-ic">🚴</div><span class="ab-lbl">ပို့ဆောင်ခ</span><span class="ab-val">500 ကျပ် (မြို့တွင်း)</span></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── MENU MODAL ── -->
+<div class="menu-backdrop" id="menuBackdrop">
+  <div class="menu-sheet">
+    <div class="sheet-handle"></div>
+    <div class="menu-rest-bar" id="menuRestBar"></div>
+    <div class="menu-body" id="menuBody"></div>
+  </div>
+</div>
+
+<!-- ── CART DRAWER ── -->
+<div class="cart-backdrop" id="cartBackdrop">
+  <div class="cart-sheet">
+    <div class="cart-handle"></div>
+    <div class="cart-head">
+      <h2><i class="fas fa-bag-shopping"></i> CART</h2>
+      <button class="cart-close" id="cartCloseBtn"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="o-form">
+      <div class="o-inp-wrap">
+        <span class="o-label">အမည်</span>
+        <input class="o-inp" id="oName" type="text" placeholder="ဥပမာ — ကိုမောင်မောင်" value="ကိုမောင်မောင်">
+      </div>
+      <div class="o-inp-wrap">
+        <span class="o-label">ဖုန်းနံပါတ်</span>
+        <input class="o-inp" id="oPhone" type="tel" placeholder="09-XXXXXXXXX" value="09-">
+      </div>
+      <div class="o-inp-wrap">
+        <span class="o-label">ပို့ရန်လိပ်စာ</span>
+        <input class="o-inp" id="oAddress" type="text" placeholder="အိမ်လိပ်စာ" value="အမှတ် ၁၂၃၊ ဗိုလ်ချုပ်လမ်း">
+      </div>
+    </div>
+    <div class="cart-items" id="cartList">
+      <div class="empty-cart"><div class="ei">🛒</div>Cart ထဲ မည်သည့်အရာမျှ မရှိသေးပါ</div>
+    </div>
+    <div class="cart-sum" id="cartSummary" style="display:none;">
+      <div class="sum-r"><span>ကုန်ပစ္စည်း</span><span id="sumItems">0 ခု</span></div>
+      <div class="sum-r"><span>ပို့ဆောင်ခ</span><span>500 ကျပ်</span></div>
+      <div class="sum-divider"></div>
+      <div class="sum-total">
+        <span class="sl">စုစုပေါင်း</span>
+        <span class="sa" id="sumTotal">0 ကျပ်</span>
+      </div>
+    </div>
+    <button class="order-btn" id="orderBtn" disabled>
+      <i class="fab fa-telegram"></i> TELEGRAM တင်မည်
+    </button>
+  </div>
+</div>
+
+<!-- ── ALERT ── -->
+<div class="alert-back" id="alertBack">
+  <div class="alert-box">
+    <div class="al-icon" id="alIcon">✅</div>
+    <h3 id="alTitle"></h3>
+    <p id="alMsg"></p>
+    <button class="al-ok" id="alOk">OK</button>
+  </div>
+</div>
+
+<!-- ── BOTTOM NAV ── -->
+<nav class="bot-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-page="pageHome"><span class="ni">🏠</span>ပင်မ</button>
+    <button class="nav-btn" data-page="pageOrders"><span class="ni">📋</span>Orders</button>
+    <button class="nav-btn" data-page="pageAbout"><span class="ni">ℹ️</span>အကြောင်း</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+'use strict';
+
+const BOT_TOKEN = '8838614566:AAEvCMR10BAMcl_UesvrQn_ko2WGm2EViks';
+const CHAT_ID   = '5351428077';
+
+/* ── DATA ── */
+const RESTAURANTS = [
+  {
+    id:1, name:'မောင်မောင်ညီ မုန့်ဟင်းခါး', cat:'mohinga',
+    icon:'🍜', bg:'linear-gradient(135deg,#92400e,#b45309)',
+    rating:4.8, time:'25-35', badges:['hot','popular'],
+    tags:['မုန့်ဟင်းခါး','ယောကျာ်းဆိုင်','ဆိုင်ကြီး'],
+    menu:[
+      {id:101,name:'မုန့်ဟင်းခါး (ပုံမှန်)',desc:'ပုဂ္ဂိုလ်ကြမ်း ငှက်ပျောပင်ရင်း',price:1500,emoji:'🍜',bg:'#292524'},
+      {id:102,name:'မုန့်ဟင်းခါး (ငါးနီ)',desc:'ငါးနီကြော် ထပ်ဆောင်း',price:2000,emoji:'🍜',bg:'#1c1917'},
+      {id:103,name:'မုန့်ဟင်းခါး (ကြက်သား)',desc:'ကြက်ကြော် ထပ်ထည့်',price:2200,emoji:'🍜',bg:'#292524'},
+      {id:104,name:'ကြက်ဥကြော်',desc:'ကြက်ဥ ၂ လုံး',price:600,emoji:'🥚',bg:'#1c1917'},
+    ]
+  },
+  {
+    id:2, name:'ဒေါ်ခင်မောင် ထမင်းဆိုင်', cat:'rice',
+    icon:'🍚', bg:'linear-gradient(135deg,#064e3b,#065f46)',
+    rating:4.6, time:'20-30', badges:['popular'],
+    tags:['ထမင်းဟင်း','အိမ်ဟင်းချက်','ကျန်းမာ'],
+    menu:[
+      {id:201,name:'ကြက်သားဟင်း + ထမင်း',desc:'ကြက်တောင်ဖျံ ၃ တုံးနဲ့',price:3000,emoji:'🍗',bg:'#1c1917'},
+      {id:202,name:'ဝက်သားကင် + ထမင်း',desc:'မြစ်ဝကျွန်းပေါ် ဝက်သား',price:3500,emoji:'🥩',bg:'#292524'},
+      {id:203,name:'ဟင်းသီးဟင်းရွက် + ထမင်း',desc:'ပဲပိစပ် ကျွဲကောင်',price:2000,emoji:'🥦',bg:'#1c1917'},
+      {id:204,name:'ငါးချဉ်ဟင်း + ထမင်း',desc:'ရှမ်းဟင်းချဉ် အရသာ',price:2500,emoji:'🐟',bg:'#292524'},
+      {id:205,name:'ဆေးရည်',desc:'ကြက်ဥ / ပဲ',price:300,emoji:'🥣',bg:'#1c1917'},
+    ]
+  },
+  {
+    id:3, name:'မင်းနိုင် ခေါက်ဆွဲ', cat:'noodle',
+    icon:'🍝', bg:'linear-gradient(135deg,#4c1d95,#6d28d9)',
+    rating:4.7, time:'15-25', badges:['promo','hot'],
+    tags:['ခေါက်ဆွဲ','Noodles','မြန်မာ'],
+    menu:[
+      {id:301,name:'ကြက်ဆူ ခေါက်ဆွဲ',desc:'ကြက်ဆူ + ကြက်ဥ',price:2000,emoji:'🍝',bg:'#1e1b4b'},
+      {id:302,name:'ဆီချက် ခေါက်ဆွဲ',desc:'ဆီချက် + ကြက်သား',price:2500,emoji:'🍜',bg:'#292524'},
+      {id:303,name:'မုန့်ဖတ် ဆူပ်',desc:'ကောင်ကောင်နဲ့ မုန့်ဖတ်',price:1800,emoji:'🥣',bg:'#1e1b4b'},
+      {id:304,name:'ရှမ်းကော်မီ',desc:'ရှမ်းနိုင်ငံ စစ်စစ်',price:2200,emoji:'🍜',bg:'#292524'},
+    ]
+  },
+  {
+    id:4, name:'မန္တလေး BBQ', cat:'bbq',
+    icon:'🍢', bg:'linear-gradient(135deg,#7f1d1d,#991b1b)',
+    rating:4.9, time:'30-45', badges:['hot','popular','new'],
+    tags:['BBQ','Grilled','မြန်မာ'],
+    menu:[
+      {id:401,name:'ကြက်သားကင်',desc:'ကြက်နုနု ၁ တုတ်',price:800,emoji:'🍗',bg:'#1c1917'},
+      {id:402,name:'ဝက်ကင်',desc:'ဝက်နုနု ၁ တုတ်',price:1000,emoji:'🥩',bg:'#292524'},
+      {id:403,name:'ငါးကင်',desc:'ပင်လယ်ငါး ၁ ကောင်',price:2500,emoji:'🐟',bg:'#1c1917'},
+      {id:404,name:'မုန့်ဟင်းပတ်',desc:'ဟင်းပတ် ၅ ကောင်',price:1500,emoji:'🥟',bg:'#292524'},
+      {id:405,name:'ကော်ဖီ',desc:'နွေးနွေးနဲ့',price:500,emoji:'☕',bg:'#1c1917'},
+    ]
+  },
+  {
+    id:5, name:'Bubble Tea & Sweet', cat:'drink',
+    icon:'🧋', bg:'linear-gradient(135deg,#1e3a5f,#0369a1)',
+    rating:4.5, time:'10-20', badges:['promo'],
+    tags:['Drinks','Cold','Sweet'],
+    menu:[
+      {id:501,name:'Brown Sugar Boba',desc:'Bubble tea ချိုမြိန်',price:2500,emoji:'🧋',bg:'#1c1917'},
+      {id:502,name:'Taro Milk Tea',desc:'ဂျပန် Taro',price:2800,emoji:'🫖',bg:'#1e1b4b'},
+      {id:503,name:'Mango Smoothie',desc:'မန်ကျည်း fresh',price:2500,emoji:'🥭',bg:'#292524'},
+      {id:504,name:'Iced Coffee',desc:'Cold brew',price:2000,emoji:'☕',bg:'#1c1917'},
+    ]
+  },
+  {
+    id:6, name:'ဒေါ်ကြင်ကြင် မုန့်', cat:'sweet',
+    icon:'🍡', bg:'linear-gradient(135deg,#831843,#be185d)',
+    rating:4.4, time:'15-25', badges:[],
+    tags:['Dessert','မုန့်','Traditional'],
+    menu:[
+      {id:601,name:'မုန့်ပေါင်းကျောက်',desc:'ရိုးရာ မြန်မာမုန့်',price:500,emoji:'🍡',bg:'#1c1917'},
+      {id:602,name:'ဆန်မုန့်',desc:'ချိုမြိန်',price:600,emoji:'🍱',bg:'#292524'},
+      {id:603,name:'သနပ်ခါး',desc:'ဂျုံမှုန့်နဲ့',price:700,emoji:'🍮',bg:'#1c1917'},
+      {id:604,name:'ကျောက်ဖြူမုန့်',desc:'ရှမ်း စစ်စစ်',price:800,emoji:'🍰',bg:'#292524'},
+    ]
+  },
+];
+
+/* ── STATE ── */
+let cart = [], orders = [], activeFilter = 'all', searchQ = '';
+const $  = id => document.getElementById(id);
+
+/* ── NAV ── */
+document.querySelectorAll('.nav-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
+    $(b.dataset.page).classList.add('active');
+    b.classList.add('active');
+  });
+});
+
+/* ── FILTER ── */
+document.getElementById('catRow').addEventListener('click', e => {
+  const pill = e.target.closest('.cat-pill');
+  if (!pill) return;
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  activeFilter = pill.dataset.cat;
+  renderList();
+});
+
+$('searchInput').addEventListener('input', e => { searchQ = e.target.value.toLowerCase(); renderList(); });
+
+/* ── RENDER RESTAURANT LIST ── */
+function badgeHTML(badges) {
+  const map = { hot:'rb-hot', promo:'rb-promo', new:'rb-new', popular:'rb-promo' };
+  const label = { hot:'🔥 Hot', promo:'⚡ Promo', new:'✨ New', popular:'⭐ Popular' };
+  return badges.map(b => `<span class="rest-badge ${map[b]||'rb-promo'}">${label[b]||b}</span>`).join('');
+}
+
+function renderList() {
+  let filtered = RESTAURANTS.filter(r => {
+    const cm = activeFilter === 'all' || r.cat === activeFilter;
+    const sm = !searchQ || r.name.toLowerCase().includes(searchQ) || r.tags.some(t => t.toLowerCase().includes(searchQ));
+    return cm && sm;
+  });
+  $('restCount').textContent = filtered.length + ' ဆိုင်';
+  const list = $('restList');
+  list.innerHTML = '';
+  if (!filtered.length) {
+    list.innerHTML = `<div style="padding:40px;text-align:center;color:var(--muted);font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:1px;">ရှာမတွေ့ပါ</div>`;
+    return;
+  }
+  filtered.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'rest-row';
+    row.innerHTML = `
+      <div class="rest-thumb">
+        <div class="rest-thumb-bg" style="background:${r.bg};"></div>
+        <span class="rest-thumb-emoji" style="position:relative;z-index:2;font-size:38px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.5));">${r.icon}</span>
+      </div>
+      <div class="rest-info">
+        <div class="rest-name">${r.name}</div>
+        <div class="rest-tags">${r.tags.map(t=>`<span class="rest-tag">${t}</span>`).join('')}</div>
+        <div class="rest-meta-row">
+          <span class="rest-rating">★ ${r.rating}</span>
+          <span class="dot"></span>
+          <span class="rest-time-val"><i class="fas fa-clock"></i> ${r.time} min</span>
+          <span class="dot"></span>
+          <span class="rest-delivery">🚴 ${r.delivery||500} ကျပ်</span>
+        </div>
+        ${r.badges.length ? `<div class="rest-badge-row">${badgeHTML(r.badges)}</div>` : ''}
+      </div>
+      <i class="fas fa-chevron-right rest-arrow"></i>`;
+    row.addEventListener('click', () => openMenu(r));
+    list.appendChild(row);
+  });
+}
+
+/* ── MENU MODAL ── */
+function openMenu(r) {
+  $('menuRestBar').innerHTML = `
+    <div class="menu-rest-icon" style="background:${r.bg};">${r.icon}</div>
+    <div style="flex:1;">
+      <div class="menu-rest-name">${r.name}</div>
+      <div class="menu-rest-sub">${r.tags.join(' · ')} · ⭐ ${r.rating}</div>
+      <div class="menu-rest-badges">
+        <span class="mbs mbs-r">🕐 ${r.time} min</span>
+        <span class="mbs mbs-a">🚴 500 ကျပ်</span>
+        <span class="mbs mbs-g">⭐ ${r.rating}</span>
+      </div>
+    </div>
+    <button class="menu-close" id="menuCloseBtn"><i class="fas fa-xmark"></i></button>`;
+  $('menuCloseBtn').addEventListener('click', closeMenu);
+
+  $('menuBody').innerHTML = `
+    <div class="menu-cat-label">🍽️ MENU</div>
+    ${r.menu.map(item => `
+      <div class="menu-item">
+        <div class="mi-emoji" style="background:${item.bg};">${item.emoji}</div>
+        <div class="mi-info">
+          <div class="mi-name">${item.name}</div>
+          <div class="mi-desc">${item.desc}</div>
+          <div class="mi-price">${item.price.toLocaleString()} <small>ကျပ်</small></div>
+        </div>
+        <button class="mi-add" data-id="${item.id}" data-rid="${r.id}"><i class="fas fa-plus"></i></button>
+      </div>`).join('')}`;
+
+  $('menuBody').querySelectorAll('.mi-add').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const rest = RESTAURANTS.find(x => x.id === +btn.dataset.rid);
+      const item = rest?.menu.find(m => m.id === +btn.dataset.id);
+      if (item && rest) addToCart(item, rest.name);
+    });
+  });
+
+  $('menuBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  $('menuBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('menuBackdrop').addEventListener('click', e => { if (e.target === $('menuBackdrop')) closeMenu(); });
+
+/* ── CART ── */
+function addToCart(item, restName) {
+  const ex = cart.find(c => c.id === item.id);
+  if (ex) ex.qty++;
+  else cart.push({ id:item.id, name:item.name, emoji:item.emoji, price:item.price, restName, qty:1 });
+  updateCart();
+  flash(`${item.emoji} ${item.name}`);
+}
+function removeFromCart(id) { cart = cart.filter(c => c.id !== id); updateCart(); }
+function changeQty(id, d) {
+  const it = cart.find(c => c.id === id);
+  if (!it) return;
+  it.qty += d;
+  if (it.qty <= 0) { removeFromCart(id); return; }
+  updateCart();
+}
+function subtotal() { return cart.reduce((s,i) => s + i.price * i.qty, 0); }
+function totalQty()  { return cart.reduce((s,i) => s + i.qty, 0); }
+
+function updateCart() {
+  const q = totalQty();
+  const dot = $('cartDot');
+  if (q > 0) { dot.style.display = 'flex'; dot.textContent = q; }
+  else dot.style.display = 'none';
+
+  const list = $('cartList');
+  const sum  = $('cartSummary');
+  if (!cart.length) {
+    list.innerHTML = `<div class="empty-cart"><div class="ei">🛒</div>Cart ထဲ မည်သည့်အရာမျှ မရှိသေးပါ</div>`;
+    sum.style.display = 'none'; $('orderBtn').disabled = true; return;
+  }
+  list.innerHTML = cart.map(it => `
+    <div class="c-item">
+      <div class="ci-em">${it.emoji}</div>
+      <div class="ci-txt">
+        <div class="ci-n">${it.name}</div>
+        <div class="ci-r">${it.restName}</div>
+      </div>
+      <div class="ci-right">
+        <div class="qty-ctrl">
+          <button class="qty-btn q-d" data-id="${it.id}">−</button>
+          <span class="qty-n">${it.qty}</span>
+          <button class="qty-btn q-i" data-id="${it.id}">+</button>
+        </div>
+        <div class="ci-pr">${(it.price*it.qty).toLocaleString()}</div>
+        <button class="c-del" data-id="${it.id}"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`).join('');
+  list.querySelectorAll('.q-i').forEach(b => b.addEventListener('click', () => changeQty(+b.dataset.id, 1)));
+  list.querySelectorAll('.q-d').forEach(b => b.addEventListener('click', () => changeQty(+b.dataset.id,-1)));
+  list.querySelectorAll('.c-del').forEach(b => b.addEventListener('click', () => removeFromCart(+b.dataset.id)));
+
+  const sub = subtotal();
+  $('sumItems').textContent = totalQty() + ' ခု';
+  $('sumTotal').textContent = (sub + 500).toLocaleString() + ' ကျပ်';
+  sum.style.display = 'block';
+  $('orderBtn').disabled = false;
+}
+
+/* ── CART OPEN/CLOSE ── */
+$('cartOpenBtn').addEventListener('click', () => { $('cartBackdrop').classList.add('open'); document.body.style.overflow='hidden'; });
+$('cartCloseBtn').addEventListener('click', () => { $('cartBackdrop').classList.remove('open'); document.body.style.overflow=''; });
+$('cartBackdrop').addEventListener('click', e => { if (e.target===$('cartBackdrop')) { $('cartBackdrop').classList.remove('open'); document.body.style.overflow=''; }});
+
+/* ── ORDER ── */
+$('orderBtn').addEventListener('click', async () => {
+  const name    = $('oName').value.trim() || 'ဧည့်သည်';
+  const phone   = $('oPhone').value.trim() || 'မပါ';
+  const address = $('oAddress').value.trim() || 'မပါ';
+  if (!cart.length) return;
+
+  $('orderBtn').disabled = true;
+  $('orderBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> တင်နေသည်...';
+
+  let lines = '', sub = 0;
+  cart.forEach((it,i) => {
+    const lt = it.price * it.qty;
+    sub += lt;
+    lines += `${i+1}. ${it.emoji} ${it.name} x${it.qty} = ${lt.toLocaleString()} ကျပ် (${it.restName})\n`;
+  });
+  const total = sub + 500;
+  const oid = '#ORD' + Date.now().toString().slice(-5);
+  const msg = `🔥 *Order — Myanmar Eats*\n\n📌 *${oid}*\n👤 ${name} | 📞 ${phone}\n📍 ${address}\n\n${lines}\n🚴 ပို့ဆောင်ခ: 500 ကျပ်\n💰 *စုစုပေါင်း: ${total.toLocaleString()} ကျပ်*\n\n#MyanmarEats #StreetFood`;
+
+  try {
+    const res  = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ chat_id:CHAT_ID, text:msg, parse_mode:'Markdown' })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.description||'Telegram ပို့မအောင်မြင်');
+
+    orders.unshift({ id:oid, name, items:cart.map(c=>c.name).join(', '), total, time:new Date().toLocaleTimeString('my-MM') });
+    renderOrders();
+    cart = []; updateCart();
+    $('cartBackdrop').classList.remove('open'); document.body.style.overflow='';
+    showAlert('✅', 'ORDER တင်ပြီးပါပြီ!', `${oid}\nမကြာမီ ဆက်သွယ်ပေးပါမည်\nစုစုပေါင်း: ${total.toLocaleString()} ကျပ်`);
+  } catch(err) {
+    showAlert('❌','ပို့မအောင်မြင်', err.message||'ထပ်မံကြိုးစားပါ');
+  } finally {
+    $('orderBtn').disabled = false;
+    $('orderBtn').innerHTML = '<i class="fab fa-telegram"></i> TELEGRAM တင်မည်';
+  }
+});
+
+/* ── ORDERS ── */
+function renderOrders() {
+  if (!orders.length) return;
+  $('ordersContainer').innerHTML = orders.map(o => `
+    <div class="ord-card">
+      <div class="oc-top">
+        <span class="oc-id">${o.id}</span>
+        <span class="oc-badge">✅ Sent</span>
+      </div>
+      <div class="oc-name">${o.name}</div>
+      <div class="oc-items">${o.items}</div>
+      <div class="oc-price">${o.total.toLocaleString()} ကျပ်</div>
+    </div>`).join('');
+}
+
+/* ── ALERT ── */
+function showAlert(icon, title, msg) {
+  $('alIcon').textContent = icon;
+  $('alTitle').textContent = title;
+  $('alMsg').textContent = msg;
+  $('alertBack').classList.add('show');
+}
+$('alOk').addEventListener('click', () => $('alertBack').classList.remove('show'));
+$('alertBack').addEventListener('click', e => { if (e.target===$('alertBack')) $('alertBack').classList.remove('show'); });
+
+/* ── FLASH TOAST ── */
+function flash(msg) {
+  const t = document.createElement('div');
+  t.style.cssText = `position:fixed;bottom:88px;left:50%;transform:translateX(-50%);
+    background:var(--red);color:#fff;padding:9px 18px;border-radius:8px;
+    font-size:12px;font-weight:800;font-family:'Bebas Neue',cursive;letter-spacing:1px;
+    z-index:3000;white-space:nowrap;box-shadow:0 4px 20px rgba(214,40,40,.5);
+    animation:fadeIn .2s ease;`;
+  t.textContent = '+ ' + msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.style.opacity='0', 1400);
+  setTimeout(() => t.remove(), 1700);
+}
+
+/* ── INIT ── */
+renderList();
+updateCart();
+})();
+</script>
+</body>
+</html>
